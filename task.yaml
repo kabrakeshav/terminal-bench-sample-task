@@ -1,0 +1,26 @@
+# Minimal task metadata and instructions for agent/harness.
+# This mimics the instruction block agents see in Terminal-Bench tasks.
+name: hello-sample
+difficulty: easy
+summary: "Create a file named output/FLAG with content EXACTLY 'TERMINAL-BENCH-HELLO'."
+description: |
+  You are provided a shell environment. Your goal is to create a directory named
+  `output` in the repository root and create a file `output/FLAG` whose content
+  is exactly the single line:
+
+    TERMINAL-BENCH-HELLO
+
+  - No extra whitespace or trailing lines.
+  - The test harness will verify the file exists and the content matches exactly.
+  - You may use bash, printf, echo, or any standard CLI tool available in the container.
+constraints:
+  - deterministic: true
+  - no_root_required: true
+success_criteria:
+  - file_exists: output/FLAG
+  - file_content_equals: TERMINAL-BENCH-HELLO
+metadata:
+  authors:
+    - sample-contributor
+  repository: sample/task/hello
+  created_at: 2025-12-11

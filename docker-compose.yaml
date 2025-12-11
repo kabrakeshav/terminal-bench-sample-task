@@ -1,0 +1,9 @@
+version: "3.8"
+services:
+  task:
+    build: .
+    volumes:
+      - ./:/work:rw
+    environment:
+      - TEST_DIR=/work/tests
+    tty: true
